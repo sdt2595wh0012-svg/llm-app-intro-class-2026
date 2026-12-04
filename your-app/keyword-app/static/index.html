@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>キーワード検索アプリ</title>
+  <title>IT用語解説AIチャット</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -11,14 +11,14 @@
 <main>
   <header>
     <p class="eyebrow">LLM APP INTRO / 2026</p>
-    <h1>キーワード検索アプリ</h1>
-    <p>質問から検索語を取り出して授業資料を探し、その資料をもとにLLMが答えます。</p>
+    <h1>IT用語解説AIチャット</h1>
+    <p>IT初心者や学生向けに、登録された資料をもとにIT用語を分かりやすく解説します。</p>
   </header>
   <p>質問と見つかった資料を外部APIへ送信します。</p>
 
   <form id="question-form">
     <label for="question">質問</label>
-    <textarea id="question" maxlength="500" required rows="3" placeholder="学習と推論の違いは？"></textarea>
+    <textarea id="question" maxlength="500" required rows="3" placeholder="HTTPとは何ですか？"></textarea>
     <button id="send-button" type="submit">質問する</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>

@@ -7,6 +7,7 @@ import json
 import os
 import sqlite3
 from pathlib import Path
+from typing import Literal
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -67,6 +68,7 @@ app = FastAPI(title='キーワード検索アプリ')
 class Question(BaseModel):
     """画面から送られてくるデータの形。"""
     question: str = Field(min_length=1, max_length=500)
+    level: Literal['easy', 'normal', 'detail'] = 'normal'
 
 
 @app.post('/api/ask')
@@ -93,7 +95,7 @@ def ask(request: Question):
         }
     else:
         try:
-            result = ask_with_documents(question, found, MODEL)
+            result = ask_with_documents(question, found, MODEL, request.level)
         except ValueError as error:
             raise HTTPException(status_code=400, detail=str(error))
         except APITimeoutError:

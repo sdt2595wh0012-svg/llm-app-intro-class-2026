@@ -1,6 +1,7 @@
 // 画面の部品を、HTMLのidで取り出しておく。
 const form = document.getElementById('question-form');
 const questionInput = document.getElementById('question');
+const levelInput = document.getElementById('level');
 const button = document.getElementById('send-button');
 const statusText = document.getElementById('status');
 const answerArea = document.getElementById('answer');
@@ -34,6 +35,7 @@ async function askQuestion(event) {
   event.preventDefault(); // フォーム送信でページが再読み込みされるのを止める
 
   const question = questionInput.value.trim();
+  const level = levelInput.value;
   if (question === '') {
     statusText.textContent = '質問を入力してください。';
     return;
@@ -51,7 +53,7 @@ async function askQuestion(event) {
     const response = await fetch('/api/ask', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({question: question})
+      body: JSON.stringify({question: question, level: level})
     });
     const data = await response.json();
 

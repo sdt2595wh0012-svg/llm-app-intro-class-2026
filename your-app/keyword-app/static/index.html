@@ -17,6 +17,12 @@
   <p>質問と見つかった資料を外部APIへ送信します。</p>
 
   <form id="question-form">
+        <label for="level">解説レベル</label>
+    <select id="level">
+        <option value="easy">簡単</option>
+        <option value="normal" selected>標準</option>
+        <option value="detail">詳細</option>
+    </select>
     <label for="question">質問</label>
     <textarea id="question" maxlength="500" required rows="3" placeholder="HTTPとは何ですか？"></textarea>
     <button id="send-button" type="submit">質問する</button>
